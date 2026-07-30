@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">
+    My Orders
+</h2>
+
+{% if customer_orders %}
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for order in customer_orders %}
+
+                <tr>
+
+                    <td>
+
+                        {{ order.date.strftime("%d-%m-%Y %I:%M %p") }}
+
+                    </td>
+
+                    <td>
+
+                        ₹ {{ order.total }}
+
+                    </td>
+
+                    <td>
+
+                        {{ order.payment }}
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge bg-warning">
+
+                            {{ order.status }}
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-info text-center">
+
+    <h4>No Orders Found</h4>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

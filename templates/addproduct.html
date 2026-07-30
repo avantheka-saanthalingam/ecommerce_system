@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-success text-white text-center">
+                <h3>Add Product</h3>
+            </div>
+
+            <div class="card-body">
+
+                <form action="/addproduct" method="POST">
+
+                    <div class="mb-3">
+
+                        <label>Product Name</label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            name="name"
+                            required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label>Price</label>
+
+                        <input
+                            type="number"
+                            class="form-control"
+                            name="price"
+                            required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label>Description</label>
+
+                        <textarea
+                            class="form-control"
+                            name="description"
+                            rows="3"
+                            required></textarea>
+
+                    </div>
+
+                    <button class="btn btn-success w-100">
+
+                        Add Product
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

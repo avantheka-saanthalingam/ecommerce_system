@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">Our Products</h2>
+
+{% if products %}
+
+<div class="row">
+
+    {% for product in products %}
+
+    <div class="col-md-3 mb-4">
+
+        <div class="card shadow h-100">
+
+            <div class="card-body text-center">
+
+                <h5 class="card-title">
+                    {{ product.name }}
+                </h5>
+
+                <p class="card-text">
+                    {{ product.description }}
+                </p>
+
+                <h4 class="text-success">
+                    ₹{{ product.price }}
+                </h4>
+
+                <a href="/addtocart/{{ product._id }}" class="btn btn-success">
+                    Add to Cart
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="alert alert-warning text-center">
+
+    No products available.
+
+</div>
+
+{% endif %}
+
+{% endblock %}

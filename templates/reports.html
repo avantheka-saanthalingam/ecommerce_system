@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">
+
+    Reports Dashboard
+
+</h2>
+
+<div class="row">
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card bg-primary text-white shadow">
+
+            <div class="card-body text-center">
+
+                <h5>Total Customers</h5>
+
+                <h2>{{ customers }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card bg-success text-white shadow">
+
+            <div class="card-body text-center">
+
+                <h5>Total Products</h5>
+
+                <h2>{{ products }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card bg-warning shadow">
+
+            <div class="card-body text-center">
+
+                <h5>Total Orders</h5>
+
+                <h2>{{ orders }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3 mb-3">
+
+        <div class="card bg-danger text-white shadow">
+
+            <div class="card-body text-center">
+
+                <h5>Total Sales</h5>
+
+                <h2>₹ {{ sales }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">
+
+    Manage Products
+
+</h2>
+
+{% if success %}
+
+<div class="alert alert-success">
+
+    ✅ Product Added Successfully!
+
+</div>
+
+{% endif %}
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>Product Name</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for product in products %}
+
+                <tr>
+
+                    <td>{{ product.name }}</td>
+
+                    <td>{{ product.description }}</td>
+
+                    <td>₹ {{ product.price }}</td>
+
+                    <td>
+
+                        <a href="/deleteproduct/{{ product._id }}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Are you sure you want to delete this product?')">
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

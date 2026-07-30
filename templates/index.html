@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="bg-primary text-white rounded-4 p-5 text-center mb-5">
+
+    <h1 class="display-4 fw-bold">
+        Welcome to E-Commerce System
+    </h1>
+
+    <p class="lead">
+        Buy quality products with secure online shopping.
+    </p>
+
+    <a href="/products" class="btn btn-light btn-lg">
+        Shop Now
+    </a>
+
+</div>
+
+<h2 class="text-center mb-4">
+    Featured Categories
+</h2>
+
+<div class="row g-4">
+
+    <div class="col-md-3">
+        <div class="card shadow h-100">
+            <div class="card-body text-center">
+                <h1>📱</h1>
+                <h4>Electronics</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow h-100">
+            <div class="card-body text-center">
+                <h1>💻</h1>
+                <h4>Laptops</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow h-100">
+            <div class="card-body text-center">
+                <h1>⌚</h1>
+                <h4>Accessories</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow h-100">
+            <div class="card-body text-center">
+                <h1>🎧</h1>
+                <h4>Audio</h4>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

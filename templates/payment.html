@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-primary text-white text-center">
+
+                <h3>Secure Payment Gateway</h3>
+
+            </div>
+
+            <div class="card-body text-center">
+
+                <h2 class="text-success mb-3">
+
+                    ₹ {{ total }}
+
+                </h2>
+
+                <p>
+
+                    Customer :
+                    <strong>{{ session["customer"] }}</strong>
+
+                </p>
+
+                <hr>
+
+                <h5>Select Payment Method</h5>
+
+                <form action="/paymentsuccess" method="POST">
+
+                    <div class="form-check text-start mt-3">
+
+                        <input class="form-check-input"
+                               type="radio"
+                               name="payment"
+                               value="UPI"
+                               checked>
+
+                        <label class="form-check-label">
+
+                            UPI
+
+                        </label>
+
+                    </div>
+
+                    <div class="form-check text-start">
+
+                        <input class="form-check-input"
+                               type="radio"
+                               name="payment"
+                               value="Credit Card">
+
+                        <label class="form-check-label">
+
+                            Credit Card
+
+                        </label>
+
+                    </div>
+
+                    <div class="form-check text-start">
+
+                        <input class="form-check-input"
+                               type="radio"
+                               name="payment"
+                               value="Debit Card">
+
+                        <label class="form-check-label">
+
+                            Debit Card
+
+                        </label>
+
+                    </div>
+
+                    <div class="form-check text-start">
+
+                        <input class="form-check-input"
+                               type="radio"
+                               name="payment"
+                               value="Cash on Delivery">
+
+                        <label class="form-check-label">
+
+                            Cash on Delivery
+
+                        </label>
+
+                    </div>
+
+                    <button class="btn btn-success w-100 mt-4">
+
+                        Pay ₹ {{ total }}
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

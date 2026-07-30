@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">
+
+    Inventory
+
+</h2>
+
+<div class="card shadow mb-4">
+
+    <div class="card-body text-center">
+
+        <h4>
+
+            Total Products :
+            <span class="text-success">
+
+                {{ total_products }}
+
+            </span>
+
+        </h4>
+
+    </div>
+
+</div>
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>Product Name</th>
+                    <th>Description</th>
+                    <th>Price</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for product in products %}
+
+                <tr>
+
+                    <td>{{ product.name }}</td>
+
+                    <td>{{ product.description }}</td>
+
+                    <td>₹ {{ product.price }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
